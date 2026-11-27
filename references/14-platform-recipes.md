@@ -77,6 +77,7 @@ OneUiHeroScaffold(
 - Desktop (≥600px): replace the bottom nav with a left drawer (`09`).
 
 ## D. Testing on a real Galaxy
+- **Window sizes (mandatory, `09` §7):** run `adb shell am compat enable UNIVERSAL_RESIZABLE_BY_DEFAULT <package>` on a tablet or unfolded foldable, walk every row of the window-size matrix, then run `adb shell am compat reset UNIVERSAL_RESIZABLE_BY_DEFAULT <package>`.
 - `adb shell settings put global animator_duration_scale 5` to inspect motion (restore to 1).
 - `adb shell cmd uimode night yes|no` to check dark mode (restore).
 - Screenshot compare against `assets/screens/`.

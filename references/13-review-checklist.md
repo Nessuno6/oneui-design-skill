@@ -44,6 +44,11 @@ Run `python scripts/oneui_lint.py <src-dir>` first, then walk this list for ever
 
 ## Adaptive & dark
 - [ ] ≥600dp: left drawer/rail, grids, list-detail where natural.
+- [ ] **Every row of the window-size matrix (`09` §7.2) is implemented**: phone portrait and landscape, split screen ½ and ⅓, foldable folded/unfolded/tabletop, tablet portrait and landscape, free-form with live resizing.
+- [ ] **Verified with `adb shell am compat enable UNIVERSAL_RESIZABLE_BY_DEFAULT <package>`** on a large-screen device, with each row's result reported. Untested rows are stated as untested, never claimed as passed.
+- [ ] Layout chosen by window size class, never by device or orientation; hero header collapsed when the window is under 480dp tall.
+- [ ] State survives rotation, fold/unfold and resizing.
+- [ ] Manifest has no orientation lock, `resizeableActivity="false"`, min/max aspect ratio, or `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` (except games with `appCategory="game"`).
 - [ ] Dark mode mapped per `10` and visually checked (glass rim visible, accents lightened).
 - [ ] Font scale 2.0 and RTL don't break pills (pills grow, stay capsules; mirrored layouts).
 
@@ -51,4 +56,4 @@ Run `python scripts/oneui_lint.py <src-dir>` first, then walk this list for ever
 - [ ] Touch targets ≥48dp; contrast ≥4.5:1 body; labels on actionable icons; focus order logical.
 
 ## Anti-patterns (instant fail)
-- Material `NavigationBar`/`BottomNavigation` full-width bar · solid `TopAppBar` colour after scroll · square-ish M3 FAB / extended FAB · elevated cards with shadows · hard-edged bars · chevrons on every list row · mixed icon libraries · bouncy navigation transitions · pure white/black backgrounds · tiny radii (4–8dp) on cards · ripple-only press feedback.
+- Locked orientation · non-resizable activity · phone-only layout stretched on tablets · Material `NavigationBar`/`BottomNavigation` full-width bar · solid `TopAppBar` colour after scroll · square-ish M3 FAB / extended FAB · elevated cards with shadows · hard-edged bars · chevrons on every list row · mixed icon libraries · bouncy navigation transitions · pure white/black backgrounds · tiny radii (4–8dp) on cards · ripple-only press feedback.

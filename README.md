@@ -21,6 +21,8 @@ assets/interpolators/       Samsung elastic spring paths
 assets/screens/             reference crops
 scripts/                    find_icon.py, svg2vd.py, oneui_lint.py, build_icon_catalog.py
 ```
+Every app must also be built and verified for every window size (phone, landscape, split screen, foldable, tablet, free-form), as required on large screens from Android 16/17. The skill gives a window-size matrix, a test procedure using the `UNIVERSAL_RESIZABLE_BY_DEFAULT` compat flag, and linter checks for orientation and resizability locks.
+
 The Compose components were build-tested with AGP 9.1.1, Kotlin 2.4.21, Compose BOM 2026.11.01 and Haze 1.7.3.
 
 ## Install

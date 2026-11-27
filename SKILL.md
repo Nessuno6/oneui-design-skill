@@ -18,7 +18,7 @@ When two sources disagree, priority is DECODED > MEASURED > OBSERVED > INFERRED.
 
 ---
 
-## 1. The 12 non-negotiable rules
+## 1. The 13 non-negotiable rules
 
 1. **Content is full-bleed; chrome floats.** Draw edge-to-edge. Content scrolls under the status bar and under the bottom navigation. Navigation and actions live in detached, fully rounded **glass pills**, never full-width opaque bars. → `references/06-navigation.md`
 2. **Bottom navigation = floating capsule**: 56dp tall, 8dp above the bottom safe area, centred, width hugs its items (max 430dp), 4dp inner padding, selected item shown by an inner 48dp-tall capsule. Never Material `NavigationBar`. → `06`
@@ -32,6 +32,7 @@ When two sources disagree, priority is DECODED > MEASURED > OBSERVED > INFERRED.
 10. **Icons come from the bundled One UI icon set first** (`assets/icons/`, search with `scripts/find_icon.py`). If missing, use the documented fallback rules — never mix random icon libraries. → `11`
 11. **Thumb-zone input**: search, "add …" and quick-entry fields are floating capsules at the bottom (above the nav), not in the top bar. → `07`
 12. **Adaptive**: ≥600dp width → bottom pill becomes a left navigation drawer/rail; lists become grids; list-detail panes. Dark mode is mandatory and uses true black. → `09`, `10`
+13. **Every app must be built and verified for every window size — this is a platform requirement, not a nicety.** Since Android 16 (API 36), on displays with smallest width ≥600dp Android ignores `screenOrientation`, `resizeableActivity="false"`, `minAspectRatio`/`maxAspectRatio` and `setRequestedOrientation()`; for apps targeting **Android 17 (API 37)** the temporary opt-out is removed. Never lock orientation or size; build every layout in the window-size matrix, keep state across resizes, and test with the `UNIVERSAL_RESIZABLE_BY_DEFAULT` compat flag. Only games (`android:appCategory="game"`) are exempt. → `09` §7
 
 ---
 
@@ -43,8 +44,9 @@ When two sources disagree, priority is DECODED > MEASURED > OBSERVED > INFERRED.
 4. **Pick icons**: `python scripts/find_icon.py <words>` → convert with `python scripts/svg2vd.py <name> --out <res/drawable> --tint` (Android) or import from `@thatjoshguy/oneui-icons` (React, always pass `color`!). Log any icon you could not find.
 5. **Add materials**: glass on every floating element, progressive edge blur, optional mesh gradient background (only for "lifestyle" apps — see `02` §Atmospheres).
 6. **Add motion** from `08`: transitions, recoil on every tappable, collapse behaviour tied to scroll, go-to-top fade.
-7. **Make it adaptive + dark** (`09`, `10`).
-8. **Review** with `references/13-review-checklist.md` and run `python scripts/oneui_lint.py <src dir>`; fix every ERROR, justify every WARN.
+7. **Make it adaptive + dark** (`09`, `10`): implement a layout for every row of the window-size matrix (`09` §7.2), not only the phone portrait one.
+8. **Build and verify every layout** (`09` §7.3): enable `UNIVERSAL_RESIZABLE_BY_DEFAULT` for the app, run it, and check each matrix row in light and dark, including live resizing with no lost state. A screen is not done until every row passes.
+9. **Review** with `references/13-review-checklist.md` and run `python scripts/oneui_lint.py <src dir>` (it also checks `AndroidManifest.xml` for orientation/resizability locks); fix every ERROR, justify every WARN.
 
 ---
 
@@ -86,7 +88,7 @@ When two sources disagree, priority is DECODED > MEASURED > OBSERVED > INFERRED.
 | 06 | `references/06-navigation.md` | Bottom pill, top pill, headers, back, tabs, drawer |
 | 07 | `references/07-components.md` | Cards, lists, buttons, chips, search, FAB, dialogs, popups, toasts, switches, tiles |
 | 08 | `references/08-motion.md` | Any animation, transition, press, scroll physics |
-| 09 | `references/09-adaptive-tablet.md` | Tablets, foldables, landscape, windows |
+| 09 | `references/09-adaptive-tablet.md` | Tablets, foldables, landscape, windows. **§7 is mandatory for every app: the window-size matrix and compat-flag testing (Android 16/17 rule)** |
 | 10 | `references/10-dark-mode.md` | Dark theme mapping |
 | 11 | `references/11-icons.md` | Choosing / converting / sizing / tinting icons |
 | 12 | `references/12-system-and-app-patterns.md` | Patterns from specific Samsung apps (Clock, Phone, Settings, Health, Bixby…) |

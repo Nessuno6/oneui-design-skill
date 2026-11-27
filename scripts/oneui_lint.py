@@ -68,9 +68,36 @@ def lint_line(path, ext, n, line, out):
             out.append(('INFO', path, n, f'Colour #{hexv} not in One UI palette — OK for content/brand accent, not for surfaces', line.strip()[:120]))
 
 
+ALLOWED_ORIENTATIONS = {'unspecified', 'user', 'fullUser', 'fullSensor', 'sensor', 'behind'}
+ADAPTIVE_MSG = ' — ignored on large screens since Android 16 and no opt-out from Android 17 (references/09 §7)'
+
+
+def lint_manifest(path, lines, out):
+    """Android 16/17 large-screen rules (references/09 §7.4). Games with appCategory="game" are exempt."""
+    text = '\n'.join(lines)
+    if re.search(r'android:appCategory\s*=\s*"game"', text):
+        return
+    for n, line in enumerate(lines, 1):
+        if 'ONEUI-OK' in line:
+            continue
+        m = re.search(r'android:screenOrientation\s*=\s*"([^"]+)"', line)
+        if m and m.group(1) not in ALLOWED_ORIENTATIONS:
+            out.append(('ERROR', path, n, f'Orientation locked to "{m.group(1)}"' + ADAPTIVE_MSG, line.strip()[:120]))
+        if re.search(r'android:resizeableActivity\s*=\s*"false"', line):
+            out.append(('ERROR', path, n, 'resizeableActivity="false"' + ADAPTIVE_MSG, line.strip()[:120]))
+        if re.search(r'android:(min|max)AspectRatio\s*=', line):
+            out.append(('ERROR', path, n, 'Aspect-ratio limit' + ADAPTIVE_MSG, line.strip()[:120]))
+        if 'PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY' in line:
+            out.append(('ERROR', path, n, 'Resizability opt-out property — removed for apps targeting Android 17 (references/09 §7.1)', line.strip()[:120]))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     strict = '--strict' in sys.argv
+    try:
+        sys.stdout.reconfigure(encoding='utf-8')   # readable dashes/§ on Windows consoles
+    except Exception:
+        pass
     if not args:
         sys.exit(__doc__)
     out = []
@@ -80,8 +107,13 @@ def main():
             lines = open(f, encoding='utf8', errors='ignore').read().splitlines()
         except OSError:
             continue
+        if os.path.basename(f) == 'AndroidManifest.xml':
+            lint_manifest(f, lines, out)
         for i, line in enumerate(lines, 1):
             lint_line(f, ext, i, line, out)
+            if ext in ('.kt', '.java') and 'ONEUI-OK' not in line and re.search(
+                    r'(requestedOrientation\s*=|setRequestedOrientation\s*\()\s*(ActivityInfo\.)?SCREEN_ORIENTATION_(PORTRAIT|LANDSCAPE|SENSOR_PORTRAIT|SENSOR_LANDSCAPE|REVERSE_PORTRAIT|REVERSE_LANDSCAPE|USER_PORTRAIT|USER_LANDSCAPE|LOCKED|NOSENSOR)', line):
+                out.append(('ERROR', f, i, 'Orientation locked in code' + ADAPTIVE_MSG, line.strip()[:120]))
     order = {'ERROR': 0, 'WARN': 1, 'INFO': 2}
     for sev, p, n, msg, src in sorted(out, key=lambda r: (order[r[0]], r[1], r[2])):
         print(f'{sev:5s} {p}:{n}  {msg}\n      {src}')
