@@ -1,5 +1,6 @@
 ---
 name: oneui-design
+license: MIT (see LICENSE; bundled icons MIT, see assets/icons/LICENSE)
 description: Samsung One UI 9 design system — the mandatory visual, layout, motion, material (blur/glass) and icon rules for ANY app or screen you create or modify, plus the official-style One UI icon set (github.com/thatjoshguy67/oneui-icons, 473 icons bundled). Use it whenever you build, design, restyle, review or prototype an app UI (Android Jetpack Compose, Android Views/XML, or web/React), when the user mentions One UI, Samsung, Galaxy, "native Samsung look", glass/blur bars, floating navigation pills, or asks for icons. Values are measured from real One UI 9 devices (Galaxy S25 Ultra + Tab) and decoded from Samsung's own app resources, so follow them exactly.
 metadata:
   version: 1.0.0

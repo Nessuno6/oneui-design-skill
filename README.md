@@ -51,6 +51,9 @@ python scripts/svg2vd.py tw_ic_ab_setting_mtrl --out app/src/main/res/drawable -
 python scripts/oneui_lint.py app/src                                      # check a codebase
 ```
 
+## Licence
+MIT: free to use, modify, fork and redistribute, including commercially (see `LICENSE`). Pull requests and forks are welcome.
+
 ## Credits & legal
 - Icons: [thatjoshguy67/oneui-icons](https://github.com/thatjoshguy67/oneui-icons), MIT licence (`assets/icons/LICENSE`).
 - "Samsung", "Galaxy" and "One UI" are trademarks of Samsung Electronics. This is an independent, unofficial project with no affiliation to or endorsement by Samsung. It contains measured and decoded *values*, no Samsung code, fonts or bitmap assets.
