@@ -17,7 +17,7 @@
       "divider": "#14000000", "glass": "#CCFCFCFF", "glassRim": "#0D000000", "pressed": "#1A000000",
       "selectedCapsule": "#21000000", "scrimDialog": "#0D000000", "searchPill": "#FCFCFF",
       "toast": "#F23A3A3D", "onToast": "#FCFCFF",
-      "accent": "#3E91FF", "positive": "#25B871", "negative": "#E8453C", "warning": "#F59E1B"
+      "accent": "#387AFF", "positive": "#25B871", "negative": "#E8453C", "warning": "#F59E1B"
     },
     "dark": {
       "background": "#010102", "surface": "#17171A", "surfaceContainer": "#252528", "surfaceContainerHigh": "#3A3A3D",
@@ -25,7 +25,7 @@
       "divider": "#1AFFFFFF", "glass": "#CC3A3A3D", "glassTint": "#1AFFFFFF", "glassRim": "#1FFFFFFF", "pressed": "#33FFFFFF",
       "selectedCapsule": "#3DFFFFFF", "scrimDialog": "#0D000000", "searchPill": "#313131",
       "toast": "#F24D4D52", "onToast": "#FCFCFF",
-      "accent": "#5FA4FF", "positive": "#197E70", "negative": "#FF6B61", "warning": "#FFB547"
+      "accent": "#528BFF", "positive": "#197E70", "negative": "#FF6B61", "warning": "#FFB547"
     },
     "aiGradient": ["#2FC6F5", "#3E6BFF", "#8A5CFF"],
     "atmospheres": {

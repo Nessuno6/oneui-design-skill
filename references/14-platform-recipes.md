@@ -51,7 +51,9 @@ OneUiHeroScaffold(
 }
 ```
 ### Material components you may use (restyled)
-- `LazyColumn/LazyVerticalGrid`, `ModalBottomSheet` (shape 28dp top, no tonal elevation, container = surface), `Switch` (colors: checkedTrack = accent, uncheckedTrack = transparent + outline gray), `AlertDialog` replaced by a custom 26dp card dialog, `DropdownMenu` → custom glass popup with `oneUiPopupEnter()`.
+- `LazyColumn/LazyVerticalGrid`, `ModalBottomSheet` (shape 28dp top, no tonal elevation, container = surface), `OneUiSwitch` (solid `44×24dp` pill track `#387AFF`/`#A3A3A7` with solid `20dp` `#FCFCFF` inset thumb), `AlertDialog` replaced by a custom 26dp card dialog, `DropdownMenu` → custom glass popup with `oneUiPopupEnter()`.
+- Detail sub-screens: clean `64dp` top bar with a `44dp` `<` chevron button directly next to a `20sp Bold` One UI Sans title, and `20dp` horizontal list row padding with inset `0.5dp` hairline dividers.
+- 120Hz display mode: in `Activity.onCreate()` / `onResume()`, pick the highest `refreshRate` from `display.supportedModes` matching the current physical resolution and set `window.attributes.preferredDisplayModeId`, `preferredRefreshRate`, and `window.frameRateBoostOnTouchEnabled = true`.
 ### Forbidden in Compose
 `NavigationBar`, `BottomAppBar`, `TopAppBar`/`LargeTopAppBar` with default colours, `FloatingActionButton` default shape, `ExtendedFloatingActionButton`, `Card(elevation…)`, `Icons.Default/Filled/Outlined/Rounded/Sharp.*`, `FastOutSlowInEasing` for navigation.
 

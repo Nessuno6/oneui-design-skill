@@ -105,5 +105,5 @@ Scripts: `scripts/find_icon.py`, `scripts/svg2vd.py`, `scripts/oneui_lint.py`, `
 - Use exact token values. If a needed value is missing, derive it from the nearest token family (spacing 2/4/8/10/12/16/24, gray scale steps, elevation steps) and mark it `// INFERRED` in code.
 - Do **not** import Material 3 visual defaults (NavigationBar, TopAppBar colours, FAB shape, Card elevation, ripple-only feedback). You may use Material components as *behaviour* scaffolding only if you restyle them completely to these specs.
 - Do **not** copy Samsung's proprietary code or bitmap assets. The values here are facts you re-implement; the icons are MIT-licensed from oneui-icons.
-- Typography uses the device default sans (`FontFamily.Default`) so Samsung devices render One UI Sans; never bundle Samsung fonts.
+- Typography loads Samsung's on-device system font `/system/fonts/OneUISans-VF.ttf` (variable weights 300–700, fallback `Typeface.create("sec", NORMAL)` → `FontFamily.Default`) because Compose `FontFamily.Default` otherwise resolves to Roboto on Galaxy devices; never bundle Samsung font files.
 - When you deviate (platform limits, user request), say so explicitly in your summary with the rule number.

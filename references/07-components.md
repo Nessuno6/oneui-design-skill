@@ -61,7 +61,7 @@ Last card on settings-like screens: tinted surface (light blue-gray), bold title
 - Bento grids on dashboards (Health): 2 columns phone, 4–6 tablet, 10dp gaps.
 
 ## 10. Switch / radio / checkbox
-- Switch OFF: gray **outline** track with hollow thumb; ON: filled accent-blue track, white thumb. Size ≈ 40×22dp track.
+- Switch: solid `44×24dp` pill track (`CircleShape`) with a solid `20dp` `#FCFCFF` circular thumb inset `2dp` (`2dp` OFF → `22dp` ON). OFF track = solid `#A3A3A7` (light) / `#4D4D52` (dark); ON track = solid `#387AFF` (light) / `#528BFF` (dark). No hollow outline ring.
 - Radio: circle, selected = accent fill ring + dot.
 - Checkbox in lists (Reminder): circular outline checkbox, completed = filled + strike-through gray text.
 - Motion: thumb travel 250ms default easing.

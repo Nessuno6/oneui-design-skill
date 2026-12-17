@@ -13,12 +13,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import android.graphics.Typeface
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.io.File
 
 /** Samsung gray scale [DECODED basic_token_gray_*]. */
 object OneUiGray {
@@ -61,7 +66,7 @@ val OneUiLightColors = OneUiColors(
     divider = Color(0x14000000), glass = Color(0xCCFCFCFF), glassTint = Color.Transparent, glassRim = Color(0x0D000000),
     pressed = Color(0x1A000000), selectedCapsule = Color(0x21000000), scrim = Color(0x0D000000), searchPill = OneUiGray.G01,
     toast = Color(0xF23A3A3D), onToast = OneUiGray.G01,
-    accent = Color(0xFF3E91FF), positive = Color(0xFF25B871), negative = Color(0xFFE8453C), warning = Color(0xFFF59E1B),
+    accent = Color(0xFF387AFF), positive = Color(0xFF25B871), negative = Color(0xFFE8453C), warning = Color(0xFFF59E1B),
 )
 
 val OneUiDarkColors = OneUiColors(
@@ -71,7 +76,7 @@ val OneUiDarkColors = OneUiColors(
     divider = Color(0x1AFFFFFF), glass = Color(0xCC3A3A3D), glassTint = Color(0x1AFFFFFF), glassRim = Color(0x1FFFFFFF),
     pressed = Color(0x33FFFFFF), selectedCapsule = Color(0x3DFFFFFF), scrim = Color(0x0D000000), searchPill = Color(0xFF313131),
     toast = Color(0xF24D4D52), onToast = OneUiGray.G01,
-    accent = Color(0xFF5FA4FF), positive = Color(0xFF197E70), negative = Color(0xFFFF6B61), warning = Color(0xFFFFB547),
+    accent = Color(0xFF528BFF), positive = Color(0xFF197E70), negative = Color(0xFFFF6B61), warning = Color(0xFFFFB547),
 )
 
 /** Radii [DECODED]: capsule = CircleShape (999dp), card 26, panel 28. */
@@ -123,8 +128,28 @@ data class OneUiType(
     val displayLight: TextStyle, val displayBold: TextStyle,
 )
 
+@OptIn(ExperimentalTextApi::class)
+private val SamsungOneUiSansFontFamily: FontFamily by lazy {
+    val vfFile = File("/system/fonts/OneUISans-VF.ttf")
+    if (vfFile.exists() && vfFile.canRead()) {
+        runCatching {
+            FontFamily(
+                Font(vfFile, FontWeight.Light, variationSettings = FontVariation.Settings(FontVariation.weight(300))),
+                Font(vfFile, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
+                Font(vfFile, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
+                Font(vfFile, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
+                Font(vfFile, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
+            )
+        }.getOrElse {
+            runCatching { FontFamily(Typeface.create("sec", Typeface.NORMAL)) }.getOrDefault(FontFamily.Default)
+        }
+    } else {
+        runCatching { FontFamily(Typeface.create("sec", Typeface.NORMAL)) }.getOrDefault(FontFamily.Default)
+    }
+}
+
 private fun ts(size: Int, weight: FontWeight, line: Int) =
-    TextStyle(fontFamily = FontFamily.Default, fontSize = size.sp, fontWeight = weight, lineHeight = line.sp)
+    TextStyle(fontFamily = SamsungOneUiSansFontFamily, fontSize = size.sp, fontWeight = weight, lineHeight = line.sp)
 
 val OneUiTypography = OneUiType(
     hero = ts(32, FontWeight.Bold, 38), heroSubtitle = ts(14, FontWeight.Normal, 20),

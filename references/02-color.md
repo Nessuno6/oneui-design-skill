@@ -40,7 +40,7 @@ Note the faint blue tint in the lights (`#FCFCFF`, `#F3F3F5`) — never replace 
 One UI uses **few accents**, each with a job:
 | Accent | Approx. | Use |
 |---|---|---|
-| Accent blue | `#3E91FF` light / `#5FA4FF` dark (lightened for contrast) | links, secondary values ("60% used", "5.20 TB free", "Light"), switches ON, text buttons, selected radio |
+| Accent blue | `#387AFF` light / `#528BFF` dark (measured One UI 9; legacy `#3E91FF`/`#5FA4FF`) | links, secondary values ("System default", "60% used", "Light"), switches ON, text buttons, selected radio |
 | Green | `#25B871` light → `#197E70` dark (shifts to teal) | Calculator "=", positive status, "Good" |
 | Red | `#E8453C`-ish | record FAB, destructive, Sunday dates, errors |
 | Orange/amber | `#F59E1B`-ish | warnings ("Issues found") |

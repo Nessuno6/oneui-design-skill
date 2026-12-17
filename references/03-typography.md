@@ -1,7 +1,7 @@
 # 03 · Typography
 
 ## 1. Typeface
-- Samsung renders **One UI Sans** (formerly SamsungOne) as the system default. On Android use `FontFamily.Default` / `sans-serif` — on Galaxy devices this *is* One UI Sans (and respects the user's chosen system font, as first-party apps do). Never bundle Samsung font files.
+- Samsung renders **One UI Sans** (`/system/fonts/OneUISans-VF.ttf`, system family `sec`). In Jetpack Compose, `FontFamily.Default` often falls back to Roboto instead of One UI Sans, so load `/system/fonts/OneUISans-VF.ttf` at runtime with `FontVariation.Settings(FontVariation.weight(300..700))` (falling back to `Typeface.create("sec", Typeface.NORMAL)` → `FontFamily.Default` on non-Samsung devices). Never bundle Samsung font files in the APK.
 - Web: `font-family: "One UI Sans", "SamsungOneUI", "Samsung Sans", "SamsungOne", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;`
 - Numerals: proportional default; use `fontFeatureSettings = "tnum"` for clocks, timers, counters that tick.
 
@@ -11,9 +11,9 @@
 | **Hero title** | 32 | Bold (700) | 38 | Expanded header title ("Phone", "Settings", "All recordings") — centred |
 | Hero subtitle | 14 | Regular | 20 | Count under hero ("9 notes", "12 recordings"), gray |
 | **Toolbar title (compact)** | 20 | Bold (700) | 26 | "My Files", "Reminder", "Samsung Health" — left |
-| Sub-page title | 19 | SemiBold (600) | 24 | "Display" next to `<` |
+| Sub-page title | 20 | Bold (700) | 26 | "Settings" / "Display" next to `<` |
 | Section header (in content) | 17–18 | Bold | 24 | "Highlights", "Get the most from your phone", "Popular categories" |
-| Section label (between cards) | 13 | Medium (500) | 18 | "Storage", "Favourites", "Today" — gray `#636368` / dark `#A3A3A7` |
+| Section label (between cards) | 13 | SemiBold (600) | 18 | "General", "Advanced", "Today" — gray `#636368` / dark `#A3A3A7` |
 | List primary | 17 | Regular | 22 | Row title |
 | List secondary | 13 | Regular | 18 | Row summary (gray) or value (accent blue) |
 | Body | 15 | Regular | 22 | Card paragraphs |

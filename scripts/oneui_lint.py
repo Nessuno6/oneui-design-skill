@@ -13,7 +13,7 @@ SKIP_DIRS = {'build', '.gradle', 'node_modules', '.git', 'dist', '.idea', 'gener
 ALLOWED_RADII = {0, 8, 12, 16, 20, 26, 28, 40, 46, 50, 999}
 ALLOWED_DURATIONS = {0, 83, 100, 150, 200, 220, 250, 280, 300, 320, 350, 400, 450, 500, 720, 990, 1000}
 PALETTE = {c.lower() for c in ['FCFCFF', 'F3F3F5', 'E9E9EC', 'E4E4E7', 'CCCCCE', 'B7B7BB', 'A3A3A7', '848487', '636368', '4D4D52',
-           '3A3A3D', '252528', '17171A', '010102', '313131', '3E91FF', '5FA4FF', '25B871', '197E70', 'E8453C', 'FF6B61', 'F59E1B',
+           '3A3A3D', '252528', '17171A', '010102', '313131', '387AFF', '528BFF', '3E91FF', '5FA4FF', '25B871', '197E70', 'E8453C', 'FF6B61', 'F59E1B',
            'FFB547', '2FC6F5', '3E6BFF', '8A5CFF', 'FFFFFF', '000000', 'DBDBDB', '3D3D3D']}
 
 RULES = [  # (severity, regex, message, file-extensions or None)

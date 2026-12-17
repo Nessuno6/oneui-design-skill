@@ -26,7 +26,8 @@ Run `python scripts/oneui_lint.py <src-dir>` first, then walk this list for ever
 - [ ] Overlays that blur other windows use the 3-tier system; never radius 0 while visible on Samsung.
 
 ## Typography
-- [ ] `FontFamily.Default`; scale per `03`; sentence case; no all-caps buttons.
+- [ ] On-device `OneUISans-VF.ttf` (`sec`, weights 300–700) with `FontFamily.Default` fallback; scale per `03`; sentence case; no all-caps buttons.
+- [ ] High refresh rate (120Hz): `preferredDisplayModeId` + `preferredRefreshRate` + `window.frameRateBoostOnTouchEnabled = true` set on `MainActivity`.
 
 ## Icons
 - [ ] All icons from the One UI set or a logged `// ONEUI-FALLBACK` (Material Symbols Rounded 300).
